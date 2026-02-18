@@ -1,0 +1,48 @@
+# ============================================================
+# DEMO COMMANDS — Quick reference for live seminar
+# ============================================================
+
+# --- Between Acts: Clean up previous demo ---
+docker compose down
+
+# --- Start the app (used in every act) ---
+docker compose up --build
+
+# --- Verify all containers are healthy ---
+docker compose ps
+
+# ============================================================
+# ACT 2: Inspection commands (show compliance failures)
+# ============================================================
+
+# Check database for plain-text PHI
+docker compose exec postgres psql -U demo -d patienthub -c 'SELECT * FROM patients LIMIT 3;'
+
+# Check backend logs for PHI leaking
+docker compose logs backend | grep -i patient
+
+# ============================================================
+# ACT 3: Inspection commands (show compliance success)
+# ============================================================
+
+# Check database — should show encrypted ciphertext
+docker compose exec postgres psql -U demo -d patienthub -c 'SELECT name, ssn FROM patients LIMIT 3;'
+
+# Check backend logs — PHI should be masked/redacted
+docker compose logs backend | grep -i patient
+
+# Open in browser: Kafdrop audit events
+# http://localhost:9000
+
+# ============================================================
+# ACT 4: Run integration tests
+# ============================================================
+
+docker compose exec backend ./mvnw test
+
+# ============================================================
+# Browser URLs
+# ============================================================
+# Frontend:  http://localhost:3000
+# Kafdrop:   http://localhost:9000
+# Backend:   http://localhost:8080

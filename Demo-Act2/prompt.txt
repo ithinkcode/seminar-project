@@ -1,0 +1,7 @@
+Make me a Java web application where doctors can look up patient
+information, add new patients, and update their medical records.
+It should have user accounts, look modern and professional with
+a nice dashboard, and work well on desktop and mobile.
+Use whatever technologies and frameworks are best.
+Make the UI really polished and clean.
+Set it up with Docker Compose so I can run it all with one command.

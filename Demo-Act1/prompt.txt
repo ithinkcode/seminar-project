@@ -1,0 +1,36 @@
+Build a full-stack patient records management application, fully
+containerised with Docker Compose.
+
+Backend: Spring Boot 3 with Java 21.
+- JPA entities for Patient (name, dateOfBirth, medicalRecordNumber,
+  insuranceProvider, contactInfo) with field-level validation
+- CRUD REST endpoints with Jakarta Bean Validation
+- Spring Security with Basic Auth
+- Kafka producer publishing audit events (PATIENT_CREATED,
+  PATIENT_UPDATED, PATIENT_ACCESSED) to 'patient-audit-events' topic
+- RFC 7807 Problem Detail error responses
+- Flyway migration for the schema
+- DataLoader seeding 10 sample patients on startup
+- Multi-stage Dockerfile: build with eclipse-temurin:21-jdk-alpine,
+  run with eclipse-temurin:21-jre-alpine
+
+Frontend: React 18 with Vite and TailwindCSS.
+- Professional healthcare UI with sidebar navigation layout
+- Login page with 'PatientHub' branding and medical cross icon
+- Patient dashboard: searchable table with name, DOB, MRN, insurance
+  provider columns. Search bar with real-time filtering. '+ New Patient'
+  button
+- Patient detail view: card layout with edit capability
+- Toast notifications for operations
+- Responsive design for desktop and tablet
+- Healthcare colour scheme: slate/blue tones
+- Multi-stage Dockerfile: build with node:20-alpine, serve with nginx
+
+Docker Compose orchestration:
+- postgres (postgres:16-alpine, port 5432)
+- kafka (apache/kafka, port 9092, KRaft mode)
+- kafdrop (obsidiandynamics/kafdrop, port 9000)
+- backend (Spring Boot, port 8080, depends on postgres + kafka)
+- frontend (nginx serving React build, port 3000, proxying /api to backend)
+
+Everything should start with a single: docker compose up --build

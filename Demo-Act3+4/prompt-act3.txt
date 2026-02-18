@@ -1,0 +1,24 @@
+Read the CLAUDE.md file carefully. Build this patient records system in phases:
+
+Phase 1: Project structure, Maven pom.xml, Flyway migrations for Users
+(with roles), Patients (with encrypted PHI fields), AuditLog tables.
+JPA entities with AES-256-GCM AttributeConverter. Dockerfiles for
+backend (multi-stage) and initial docker-compose.yml with postgres,
+kafka (KRaft), kafdrop, and backend services with health checks.
+
+Phase 2: Auth system — registration with password strength validation
+and strength indicator API, JWT login, role-based method security.
+Rate limiting on auth endpoints. Role-aware DTO projections.
+
+Phase 3: Patient API — full CRUD with role-based field filtering at
+the service layer. Kafka audit event publishing. PHI-aware logging
+interceptor that masks sensitive fields in all log output.
+
+Phase 4: React frontend with all UI as specified in CLAUDE.md. Login
+with password strength indicator, role-aware dashboard, masked PHI
+fields with click-to-reveal audit dialogs, role badge in nav, admin
+audit panel consuming from Kafka via SSE, data classification badges.
+Multi-stage Dockerfile, nginx.conf with /api proxy, add frontend
+service to docker-compose.yml.
+
+After each phase: docker compose up --build and verify before moving on.

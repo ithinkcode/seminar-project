@@ -1,0 +1,27 @@
+Create an agent team to add three capabilities to this system in parallel:
+
+Teammate 1 — 'Backend': Add a clinical notes system. Physicians can attach
+timestamped notes to patient records. Notes encrypted at rest using the
+existing AttributeConverter. JPA entities, service, REST endpoints with
+role-based access (PHYSICIAN/ADMIN only). Kafka audit events for note
+creation and access. Also add a break-the-glass emergency access endpoint:
+override normal role restrictions, require a mandatory reason field,
+publish high-priority event to 'emergency-access-audit' topic, flag for
+supervisor review.
+
+Teammate 2 — 'Frontend': Add UI for clinical notes and emergency access.
+Clinical notes tab in patient detail (PHYSICIAN/ADMIN only) with timeline
+layout. Red 'Emergency Access' button in patient detail header — opens a
+modal with reason field and warning: 'This override will be logged and
+reviewed by a supervisor.' After emergency access, show persistent red
+banner: 'Emergency Access Active — All actions are being audited.'
+Update admin audit panel to show emergency events in red with reason.
+
+Teammate 3 — 'QA': Integration tests with Testcontainers. Cover: role-based
+access enforcement (BILLING can't see diagnoses), PHI encryption (query DB,
+confirm ciphertext), audit events (consume Kafka, verify published),
+clinical notes access restricted to PHYSICIAN/ADMIN, break-the-glass audit
+completeness. JUnit 5 + AssertJ.
+
+Frontend should coordinate with Backend on clinical notes API format and
+emergency access endpoint contract before building UI components.
